@@ -1,0 +1,66 @@
+import store from 'index'
+import { ErrorMessage } from 'helpers/messages'
+import { getTranslatedErrorMessage, getTranslation } from 'helpers'
+import { startLoader, stopLoader } from 'redux-thunk/redux/loaderSlice'
+import { getAuthToken, signOut } from 'utils/common-services/cookie.services'
+import { openErrorToaster, openSuccessToaster } from 'utils/common-services/toaster.services'
+
+export const requestHandler = (request) => {
+  if (request.handlerEnabled) {
+    const authToken = getAuthToken()
+    if (authToken) {
+      request.headers.authorization = `Bearer ${authToken}`
+    }
+  }
+  // Loader Logic to add loader
+  if (request.loader) {
+    store.dispatch(startLoader(request.loader))
+  }
+  return request
+}
+
+export const responseSuccessHandler = (response) => {
+  const { responseType = 'json', loader, successMessage } = response.config || {}
+  if (responseType === 'blob') {
+    return { file: response.data, headers: response.headers }
+  }
+  // Loader logic to remove loader
+  if (loader) {
+    store.dispatch(stopLoader(loader))
+  }
+  // Open Success Toaster
+  response.data.data.message && openSuccessToaster(store.dispatch, getTranslation(response.data.data.message))
+  successMessage && openSuccessToaster(store.dispatch, getTranslation(successMessage))
+  return response.data.data
+}
+
+export const errorHandler = (error) => {
+  if (error.response.status === 401) {
+    // Snackbar UnAuthed
+    openErrorToaster(store.dispatch, getTranslation(ErrorMessage.unAuthorized))
+    signOut()
+    store.dispatch(stopLoader(error.response.config.loader))
+    return Promise.reject(error.response.data.errors)
+  } else if (error.response.status === 500) {
+    // Snackbar Internal Server Error
+    openErrorToaster(store.dispatch, getTranslation(ErrorMessage.internalServerError))
+    store.dispatch(stopLoader(error.response.config.loader))
+    return Promise.reject(error.response.data.errors)
+  } else if (error.response.status === 422) {
+    // withdrawal approve request declined
+    openErrorToaster(store.dispatch, getTranslation(error.response.data.message))
+    store.dispatch(stopLoader(error.response.config.loader))
+    return Promise.reject(error.response.data.message)
+  }
+  // Other errors
+  if (error.response.config.loader) {
+    store.dispatch(stopLoader(error.response.config.loader))
+  }
+  // Open Error Toaster
+  const apiErrorCode = error.response.data.errors[0].errorCode
+  const errorMessage = error.response.data.errors[0].description
+  errorMessage
+    ? openErrorToaster(store.dispatch, errorMessage)
+    : openErrorToaster(store.dispatch, getTranslatedErrorMessage(apiErrorCode))
+  return Promise.reject(error.response.data.errors)
+}

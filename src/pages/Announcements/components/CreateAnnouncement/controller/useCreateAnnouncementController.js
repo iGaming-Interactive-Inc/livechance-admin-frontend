@@ -1,0 +1,69 @@
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { useDispatch, useSelector } from 'react-redux'
+import { useNavigate } from 'react-router-dom'
+import { createAnnouncement } from 'redux-thunk/thunk/announcement'
+import { ROUTE_PATHS } from 'utils/constants/index'
+
+export const useCreateAnnouncementController = () => {
+  const { t } = useTranslation()
+  const dispatch = useDispatch()
+  const navigate = useNavigate()
+  const loading = useSelector((state) => state.loader.submitButtonLoader)
+  const [values, setValues] = useState({
+    title: '',
+    description: '',
+    status: true,
+    isPinned: true
+  })
+
+  const [errors, setErrors] = useState({
+    title: '',
+    description: ''
+  })
+
+  const handleCreateAnnouncement = async () => {
+    if (!values.title) {
+      setErrors({ ...errors, title: t('Title is required.') })
+      return
+    }
+    if (!values.description) {
+      setErrors({ ...errors, description: t('Description is required.') })
+      return
+    }
+    setErrors({ title: '', description: '' })
+    try {
+      dispatch(
+        createAnnouncement({
+          data: values,
+          onSuccess: () => navigate(ROUTE_PATHS.announcements)
+        })
+      )
+    } catch (error) {
+      console.log(error)
+    }
+  }
+
+  const handleSubmit = () => {
+    handleCreateAnnouncement()
+  }
+
+  const handleChange = (e) => {
+    const { name, value, type, checked } = e.target
+    setErrors((prevErrors) => ({ ...prevErrors, [name]: '' }))
+    setValues((prevValues) => ({
+      ...prevValues,
+      [name]: type === 'checkbox' ? checked : value
+    }))
+  }
+
+  return {
+    handleSubmit,
+    values,
+    handleChange,
+    errors,
+    t,
+    loading,
+    navigate
+  }
+}
