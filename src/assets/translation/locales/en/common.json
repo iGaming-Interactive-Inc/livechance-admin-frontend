@@ -430,5 +430,19 @@
   "checkFrequency": "Check Frequency",
   "sms": "SMS",
   "call": "Call",
-  "push": "Push"
+  "push": "Push",
+  "promotionTitle": "Promotion Title",
+  "daysToClear": "Days to Clear",
+  "wageringMultiplier": "Wagering Multiplier",
+  "registrationBonusAmount": "Registration Bonus Amount",
+  "bonusAmount": "Bonus Amount",
+  "claimedCount": "Claimed Count",
+  "specialBonuses": "Special Bonuses",
+  "cashBack": "Cash Back",
+  "depositBonus": "Deposit Bonus",
+  "registrationBonus": "Registration Bonus",
+  "crash": "Crash",
+  "dice": "Dice",
+  "blackjack": "Blackjack",
+  "roulette": "Roulette"
 }
