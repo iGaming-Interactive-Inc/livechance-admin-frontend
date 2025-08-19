@@ -34,14 +34,14 @@ export const getAllGamesService = (data) => {
 }
 
 export const loadCasinoGamesService = () => {
-  return axiosInstance(METHOD_TYPES.get, '/st8/get-casino-games', {}, {
+  return axiosInstance(METHOD_TYPES.get, '/vegas-software/get-casino-games', {}, {
     server: microServices.USER_URL,
     loader: LOADER_HANDLER_TYPES.table
   })
 }
 
 export const getCasinoGamesService = (data) => {
-  return axiosInstance(METHOD_TYPES.get, '/st8/list-casino-games', {}, {
+  return axiosInstance(METHOD_TYPES.get, '/vegas-software/list-casino-games', {}, {
     server: microServices.USER_URL,
     loader: LOADER_HANDLER_TYPES.table,
     params: data
@@ -49,7 +49,7 @@ export const getCasinoGamesService = (data) => {
 }
 
 export const updateCasinoGameStatusService = (data) => {
-  return axiosInstance(METHOD_TYPES.post, '/st8/update-casino-game-status', data, {
+  return axiosInstance(METHOD_TYPES.post, '/vegas-software/update-casino-game-status', data, {
     server: microServices.USER_URL,
     loader: LOADER_HANDLER_TYPES.submit,
     successMessage: 'Game status updated successfully'
@@ -90,7 +90,7 @@ export const getSportsbettingTransactionsService = (data) => {
 }
 
 export const getCasinoTransactionsService = (data) => {
-  return axiosInstance(METHOD_TYPES.get, '/st8/get-casino-game', {}, {
+  return axiosInstance(METHOD_TYPES.get, '/vegas-software/get-casino-game', {}, {
     server: microServices.USER_URL,
     loader: LOADER_HANDLER_TYPES.table,
     params: data
