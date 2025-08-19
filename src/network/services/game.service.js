@@ -34,7 +34,7 @@ export const getAllGamesService = (data) => {
 }
 
 export const loadCasinoGamesService = () => {
-  return axiosInstance(METHOD_TYPES.get, '/vegas-software/import-games', {}, {
+  return axiosInstance(METHOD_TYPES.post, '/vegas-software/import-games', {}, {
     server: microServices.USER_URL,
     loader: LOADER_HANDLER_TYPES.table
   })
