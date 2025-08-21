@@ -90,7 +90,7 @@ export const getSportsbettingTransactionsService = (data) => {
 }
 
 export const getCasinoTransactionsService = (data) => {
-  return axiosInstance(METHOD_TYPES.get, '/vegas-software/get-casino-game', {}, {
+  return axiosInstance(METHOD_TYPES.get, '/vegas-software/casino-transactions', {}, {
     server: microServices.USER_URL,
     loader: LOADER_HANDLER_TYPES.table,
     params: data

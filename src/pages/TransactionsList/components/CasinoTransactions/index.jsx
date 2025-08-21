@@ -21,8 +21,7 @@ const CasinoTransactions = () => {
     currentPage,
     pageChangeHandler,
     handleRowChange,
-    transactionTypeFilterOptions,
-    actionTypeFilterOptions
+    transactionTypeFilterOptions
   } = useCasinoTransactionsController()
   return (
     <>
@@ -60,22 +59,6 @@ const CasinoTransactions = () => {
                 size='small'
                 type='number'
                 inputProps={{ min: 0 }}
-              />
-              <CustomTextField
-                value={filters.eventId}
-                onChange={(e) => handleFilters('eventId', e.target.value)}
-                label='Event ID'
-                labeltype='filter'
-                size='small'
-                type='number'
-                inputProps={{ min: 0 }}
-              />
-              <CustomSelect
-                value={filters.actionType}
-                onChange={(e) => handleFilters('actionType', e.target.value)}
-                items={actionTypeFilterOptions}
-                labeltype='filter'
-                label='Action Type'
               />
               <CustomSelect
                 value={filters.transactionType}

@@ -10,10 +10,8 @@ import { fetchCasinoTransactions } from 'redux-thunk/thunk/gameSetting'
 const initialFilter = {
   transactionId: '',
   gameId: '',
-  actionType: '',
   actioneeId: '',
-  transactionType: '',
-  eventId: ''
+  transactionType: ''
 }
 
 export const useCasinoTransactionsController = () => {
@@ -33,21 +31,6 @@ export const useCasinoTransactionsController = () => {
     { id: uuidv4(), label: t('all'), value: '' },
     { id: uuidv4(), label: 'Credit', value: 'credit' },
     { id: uuidv4(), label: 'Debit', value: 'debit' }
-  ]
-
-  const actionTypeFilterOptions = [
-    { id: uuidv4(), label: t('all'), value: '' },
-    { id: uuidv4(), label: 'Win', value: 'Win' },
-    { id: uuidv4(), label: 'Lose', value: 'Lose' },
-    { id: uuidv4(), label: 'Bet Placing', value: 'betPlacing' },
-    { id: uuidv4(), label: 'Bet Placing Abort', value: 'betPlacingAbort' },
-    { id: uuidv4(), label: 'Bet Single', value: 'betSingle' },
-    { id: uuidv4(), label: 'Bet Express', value: 'betExpress' },
-    { id: uuidv4(), label: 'Bet System', value: 'betSystem' },
-    { id: uuidv4(), label: 'Cancel', value: 'cancel' },
-    { id: uuidv4(), label: 'Cash Out Simple', value: 'cashOutSimple' },
-    { id: uuidv4(), label: 'Tip', value: 'Tip' },
-    { id: uuidv4(), label: 'Bet Payed Abort', value: 'BetPayedAbort' }
   ]
 
   const tableColumns = [
@@ -96,12 +79,6 @@ export const useCasinoTransactionsController = () => {
       type: TABLE_CELL_TYPE.text
     },
     {
-      label: 'Time',
-      id: uuidv4(),
-      value: 'time',
-      type: TABLE_CELL_TYPE.text
-    },
-    {
       id: uuidv4(),
       label: 'Amount',
       value: 'amount',
@@ -111,6 +88,12 @@ export const useCasinoTransactionsController = () => {
       id: uuidv4(),
       label: 'TransactionType',
       value: 'transactionType',
+      type: TABLE_CELL_TYPE.text
+    },
+    {
+      label: 'time',
+      id: uuidv4(),
+      value: 'updatedAt',
       type: TABLE_CELL_TYPE.text
     }
   ]
@@ -208,7 +191,6 @@ export const useCasinoTransactionsController = () => {
     handleFilters,
     onSearchHandler,
     onResetFilterHandler,
-    transactionTypeFilterOptions,
-    actionTypeFilterOptions
+    transactionTypeFilterOptions
   }
 }
