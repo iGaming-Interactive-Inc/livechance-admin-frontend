@@ -35,7 +35,7 @@ export const useAllGameSettingController = () => {
 
   useEffect(() => {
     if (allGameSetting) {
-      const Data = allGameSetting.filter(game => game.gameId === '5').map((gameSettings) => {
+      const Data = allGameSetting.map((gameSettings) => {
         const gameCurrencyLimitData = [
           { keyName: 'Min bet amount', ...gameSettings.minBet },
           { keyName: 'Max bet amount', ...gameSettings.maxBet },
