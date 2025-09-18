@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import moment from 'moment'
 import { styled, Table, TableCell, IconButton, TableRow, TableHead, TableBody, Button, MenuItem, Select, Dialog, DialogTitle, DialogContent, TextField, DialogActions, Grid, Card, CardHeader, Paper, TableContainer, FormControl, InputLabel } from '@mui/material'
-import { LOADER_TYPE, ROUTE_PATHS } from 'utils/constants/index'
+import { LOADER_TYPE, ROUTE_PATHS, WalletFilterOptions } from 'utils/constants/index'
 import PageHeader from 'components/molecules/PageHeader/index'
 import ManualDeposit from 'components/molecules/ManualDeposit'
 import CustomButton from 'components/ui-kit/Button/index'
@@ -184,7 +184,9 @@ const PlayerDetails = () => {
     addedVideos,
     setAddedVideos,
     meetingName,
-    setMeetingName
+    setMeetingName,
+    walletType,
+    setWalletType
   } = usePlayerDetails()
   const [value, setValue] = useState(0)
 
@@ -690,7 +692,15 @@ const PlayerDetails = () => {
                       </Card>
                       <Dialog open={showBalanceDialog} onClose={() => setShowBalanceDialog(false)}>
                         <DialogTitle>Add {balType === 'deposit' ? 'withdraw' : 'deposit'} Balance</DialogTitle>
+
                         <DialogContent>
+                          <CustomSelect
+                            value={walletType}
+                            onChange={(e) => setWalletType(e.target.value)}
+                            items={WalletFilterOptions}
+                            labeltype='filter'
+                            label={t('Wallet Type')}
+                          />
                           <label>Amount</label>
                           <TextField
                             // multiline
@@ -1203,11 +1213,11 @@ const PlayerDetails = () => {
                       rows={currentAnnouncementRows}
                       header={announcementsTableColumns}
                       type='static'
-                      // currentPage={currentAnnouncementPage + 1}
-                      // totalPage={allAnnouncementsData && Math.ceil(Number(allAnnouncementsData.count || 0) / announcementRowsPerPage)}
-                      // onPageChange={handleAnnouncementPageChange}
-                      // rowsPerPage={announcementRowsPerPage}
-                      // onRowPerPageChange={handleAnnouncementRowChange}
+                    // currentPage={currentAnnouncementPage + 1}
+                    // totalPage={allAnnouncementsData && Math.ceil(Number(allAnnouncementsData.count || 0) / announcementRowsPerPage)}
+                    // onPageChange={handleAnnouncementPageChange}
+                    // rowsPerPage={announcementRowsPerPage}
+                    // onRowPerPageChange={handleAnnouncementRowChange}
                     />
                   </Box>
                 </Card>

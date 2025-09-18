@@ -8,28 +8,28 @@ import { useAllLiveStreamingController } from './controller/useAllLiveStreamingC
 
 const LiveVideoStreaming = () => {
   const {
-  t,
-  loading,
-  allLiveStreams,
-  tableColumns,
-  currentPageRows,
-  rowsPerPage,
-  currentPage,
-  pageChangeHandler,
-  handleRowChange,
-  openDialog,
-  handleDialogClose,
-  updateStatusHandler,
-  deleteStreamHandler,
-  openDialogCreateNew,
-  handleCreateNewLiveStream,
-  handleOpenDialogForCreateNew,
-  handleCloseDailogForCreateNew,
-  addedVideos,
-  setAddedVideos,
-  meetingName,
-  setMeetingName
-} = useAllLiveStreamingController()
+    t,
+    loading,
+    allLiveStreams,
+    tableColumns,
+    currentPageRows,
+    // rowsPerPage,
+    // currentPage,
+    // pageChangeHandler,
+    // handleRowChange,
+    openDialog,
+    handleDialogClose,
+    updateStatusHandler,
+    deleteStreamHandler,
+    openDialogCreateNew,
+    handleCreateNewLiveStream,
+    handleOpenDialogForCreateNew,
+    handleCloseDailogForCreateNew,
+    addedVideos,
+    setAddedVideos,
+    meetingName,
+    setMeetingName
+  } = useAllLiveStreamingController()
   return (
     <>
       <Card elevation={0}>

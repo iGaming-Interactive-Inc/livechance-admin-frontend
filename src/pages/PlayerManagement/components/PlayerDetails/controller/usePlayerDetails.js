@@ -65,6 +65,7 @@ export const usePlayerDetails = () => {
   const [balType, setBalType] = useState('')
   const [reason, setReason] = useState('')
   const [balAmount, setBalAmount] = useState('')
+  const [walletType, setWalletType] = useState('')
   const [selectedGroups, setSelectedGroups] = useState([])
   const [depositLoading, setDepositLoading] = useState(false)
   const [currentPageRows, setCurrentPageRows] = useState([])
@@ -884,7 +885,8 @@ export const usePlayerDetails = () => {
           data: {
             userId: userId,
             amount: balAmount,
-            reason: reason
+            reason: reason,
+            currencyId: walletType
           },
           onSuccess: () => {
             dispatch(fetchBalanceAdjustment({
@@ -900,7 +902,8 @@ export const usePlayerDetails = () => {
         data: {
           userId: userId,
           amount: balAmount,
-          reason: reason
+          reason: reason,
+          currencyId: walletType
         },
         onSuccess: () => {
           dispatch(fetchBalanceAdjustment({
@@ -1393,6 +1396,8 @@ export const usePlayerDetails = () => {
     addedVideos,
     setAddedVideos,
     meetingName,
-    setMeetingName
+    setMeetingName,
+    walletType,
+    setWalletType
   }
 }

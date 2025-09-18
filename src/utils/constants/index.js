@@ -236,7 +236,7 @@ const ROUTE_PATHS = {
   listBSIntegration: '/betterstack-integration/list',
   monitoringDetails: '/betterstack-integration/:integrationId/details',
 
-  LiveVideoStreaming: '/live-video-streaming',
+  LiveVideoStreaming: '/live-video-streaming'
 }
 
 /* ==========================================================================
@@ -390,3 +390,16 @@ export const BONUS_STATUS = {
   CASHBACk: 'cashback',
   OTHER_BONUS: 'other'
 }
+
+export const WalletFilterOptions = [
+  {
+    id: '1',
+    label: 'Live Cash',
+    value: '1'
+  },
+  {
+    id: '2',
+    label: 'Blue Chip',
+    value: '2'
+  }
+]

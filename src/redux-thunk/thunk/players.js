@@ -193,7 +193,7 @@ export const addPlayerGroupDetails = createAsyncThunk(
 )
 
 export const creditBalanceDetails = createAsyncThunk(
-  'add/creadit-balance',
+  'add/credit-balance',
   async ({ data, onSuccess }, thunkApi) => {
     try {
       const res = await creditBalanceDetailsService(data)
