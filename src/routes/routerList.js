@@ -552,5 +552,10 @@ export const routerList = [
     path: ROUTE_PATHS.monitoringDetails,
     component: lazy(() => import('pages/BetterStackManagement/MonitoringDetails')),
     hasAuth: true
+  },
+  {
+    path: ROUTE_PATHS.LiveVideoStreaming,
+    component: lazy(() => import('pages/LiveVideoStreaming')),
+    hasAuth: true
   }
 ]

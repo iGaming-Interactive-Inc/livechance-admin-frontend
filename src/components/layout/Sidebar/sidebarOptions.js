@@ -22,6 +22,7 @@ import PermMediaIcon from '@mui/icons-material/PermMedia'
 import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined'
 import SportsSoccerOutlinedIcon from '@mui/icons-material/SportsSoccerOutlined'
 import StreamIcon from '@mui/icons-material/StreamOutlined'
+import VideoFileIcon from '@mui/icons-material/VideoFile';
 import { v4 as uuidv4 } from 'uuid'
 
 import { ROUTE_PATHS } from 'utils/constants/index'
@@ -435,5 +436,12 @@ export const sidebarOptions = [
         icon: AddCircleOutlineIcon
       }
     ]
+  },
+  {
+    key: uuidv4(),
+    label: 'Live Video Streaming',
+    path: ROUTE_PATHS.LiveVideoStreaming,
+    icon: VideoFileIcon,
+    subMenus: []
   }
 ]

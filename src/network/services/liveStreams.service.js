@@ -28,10 +28,34 @@ export const createLiveStreamsService = (data) => {
 }
 
 /**
+ * Service to upload live stream videos
+ * @param {object} data - object contains all required properties to create new banner
+ */
+export const addVideoToStreamDirectoryService = (data) => {
+  return axiosInstance(METHOD_TYPES.post, '/host/add-video-to-directory', data, {
+    server: microServices.USER_URL,
+    loader: LOADER_HANDLER_TYPES.submit,
+    headers: { 'Content-Type': 'multipart/form-data', Accept: '*/*' },
+    successMessage: 'Video uploaded successfully'
+  })
+}
+
+/**
  * Service to fetch all live-streams
  */
 export const getAllLiveStreamsService = (data) => {
   return axiosInstance(METHOD_TYPES.get, '/host/list-video', {}, {
+    server: microServices.USER_URL,
+    loader: LOADER_HANDLER_TYPES.tableForStream,
+    params: data
+  })
+}
+
+/**
+ * Service to fetch all videos from video directory
+ */
+export const getAllVideosFromVideoDirectoryService = (data) => {
+  return axiosInstance(METHOD_TYPES.get, '/host/list-video-from-directory', {}, {
     server: microServices.USER_URL,
     loader: LOADER_HANDLER_TYPES.tableForStream,
     params: data

@@ -234,7 +234,9 @@ const ROUTE_PATHS = {
 
   createBSIntegration: '/betterstack-integration/create',
   listBSIntegration: '/betterstack-integration/list',
-  monitoringDetails: '/betterstack-integration/:integrationId/details'
+  monitoringDetails: '/betterstack-integration/:integrationId/details',
+
+  LiveVideoStreaming: '/live-video-streaming',
 }
 
 /* ==========================================================================
