@@ -290,10 +290,10 @@ const PlayerDetails = () => {
                             <TableCell variant='head'>Blockchain Address</TableCell>
                             <TableCell>{playerDetail.ethereumAddress || '-'}</TableCell>
                           </TableRow>
-                          <TableRow>
+                          {/* <TableRow>
                             <TableCell variant='head'>KYC Status</TableCell>
                             <TableCell>{playerDetail.sumsubKycStatus || '-'}</TableCell>
-                          </TableRow>
+                          </TableRow> */}
                           <TableRow>
                             <TableCell variant='head'>Status</TableCell>
                             <TableCell>{playerDetail.active ? 'Active' : 'In-Active'}</TableCell>

@@ -20,6 +20,7 @@ export const useAllLiveStreamingController = () => {
   const loading = useSelector(state => state.loader.tableLoader)
 
   const [currentPageRows, setCurrentPageRows] = useState([])
+
   const [currentPage, setCurrentPage] = useState(0)
   const [rowsPerPage, setRowsPerPage] = useState(10)
 
@@ -66,40 +67,22 @@ export const useAllLiveStreamingController = () => {
   const tableColumns = [
     {
       id: uuidv4(),
-      label: t('hostId'),
-      value: 'hostId',
+      label: t('id'),
+      value: 'id',
       type: TABLE_CELL_TYPE.text
     },
     {
       id: uuidv4(),
-      label: t('name'),
-      value: 'name',
+      label: t('videoName'),
+      value: 'streamName',
       type: TABLE_CELL_TYPE.text
-    },
-    {
-      id: uuidv4(),
-      label: t('streamVideo'),
-      value: 'defaultStreamUrl',
-      type: TABLE_CELL_TYPE.video
-    },
-    {
-      id: uuidv4(),
-      label: t('status'),
-      value: 'isLiveStreamActive',
-      type: TABLE_CELL_TYPE.status
-    },
-    {
-      id: uuidv4(),
-      label: t('createdAt'),
-      value: 'createdAt',
-      type: TABLE_CELL_TYPE.date
     },
     {
       id: uuidv4(),
       label: t('action'),
       value: 'action',
       activeKey: 'isLiveStreamActive',
-      type: TABLE_CELL_TYPE.stopPlayAndDeleteButton,
+      type: TABLE_CELL_TYPE.deleteIconButton,
       onClick: deleteOrDisableHandler
     }
   ]
@@ -124,7 +107,7 @@ export const useAllLiveStreamingController = () => {
 
   useEffect(() => {
     if (allLiveStreams) {
-      setCurrentPageRows(allLiveStreams.rows)
+      setCurrentPageRows(allLiveStreams.videos)
     }
   }, [allLiveStreams])
 
