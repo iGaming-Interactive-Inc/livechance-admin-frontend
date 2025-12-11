@@ -153,8 +153,8 @@ export const useCasinoGamesController = () => {
     dispatch(
       updateCasinoGameStatus({
         data: {
-          casinoGameId: selectedGame.id,
-          casinoGameStatus: !selectedGame.status
+          gameId: selectedGame.id,
+          status: !selectedGame.status
         },
         handleDialogClose,
         onSuccess: refetchCasinoGamesList

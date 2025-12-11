@@ -49,7 +49,7 @@ export const getCasinoGamesService = (data) => {
 }
 
 export const updateCasinoGameStatusService = (data) => {
-  return axiosInstance(METHOD_TYPES.post, '/vegas-software/update-casino-game-status', data, {
+  return axiosInstance(METHOD_TYPES.put, '/vegas-software/update-casino-game-status', data, {
     server: microServices.USER_URL,
     loader: LOADER_HANDLER_TYPES.submit,
     successMessage: 'Game status updated successfully'
