@@ -15,7 +15,6 @@ export const useGameSettingController = () => {
   const loading = useSelector((state) => state.loader.submitButtonLoader)
   const [currencies, setCurrencies] = useState([])
 
-  // const currencies = useMemo(() => Object.keys(state?.maxBet) || ['USD'], [state])
   const [initialFormState, setInitialFormState] = useState(null)
   const { allCurrencies } = useSelector((state) => state.gameSetting)
 
@@ -23,7 +22,7 @@ export const useGameSettingController = () => {
     if (!allCurrencies?.length) {
       dispatch(fetchAllCurrency())
     } else {
-      setCurrencies(allCurrencies?.filter(curr => curr?.primary) || [])
+      setCurrencies(allCurrencies?.filter(currency => currency?.code !== 'USD') || [])
     }
   }, [allCurrencies])
 
@@ -121,9 +120,6 @@ export const useGameSettingController = () => {
   }, [currencies])
   const { handleSubmit, values, handleChange, errors, dirty } = useFormik({
     initialValues: {
-      USDMinBet: state?.minBet.USD,
-      USDMaxBet: state?.maxBet.USD,
-      USDMaxProfit: state?.maxProfit.USD,
       houseEdge: 0,
       tipHouseEdge: state?.tipHouseEdge === null ? null : state?.tipHouseEdge || 0,
       minOdds: state?.minOdds,
@@ -134,8 +130,7 @@ export const useGameSettingController = () => {
     enableReinitialize: true,
     validationSchema: editGameSettingSchema,
     onSubmit: (formValues) => {
-      console.log('✌️formValues --->', formValues)
-      const formattedData = getFormattedData(formValues)
+      const formattedData = getFormattedData(formValues, currencies)
       extraKeys.forEach((key) => {
         delete formattedData[key]
       })
@@ -166,17 +161,25 @@ export const useGameSettingController = () => {
   }
 }
 
-const extraKeys = ['USDMinBet', 'USDMaxBet', 'USDMaxProfit']
+const extraKeys = []
 
-const getFormattedData = (data) => ({
-  minBet: {
-    LC: String(data.USDMinBet)
-  },
-  maxBet: {
-    LC: String(data.USDMaxBet)
-  },
-  maxProfit: {
-    LC: String(data.USDMaxProfit)
-  },
-  ...data
-})
+const getFormattedData = (data, currencies) => {
+  const minBet = {}
+  const maxBet = {}
+  const maxProfit = {}
+
+  currencies.forEach(currency => {
+    const code = currency?.code
+    minBet[code] = String(data[`${code}MinBet`])
+    maxBet[code] = String(data[`${code}MaxBet`])
+    maxProfit[code] = String(data[`${code}MaxProfit`])
+    extraKeys.push(`${code}MinBet`, `${code}MaxBet`, `${code}MaxProfit`)
+  })
+
+  return {
+    minBet,
+    maxBet,
+    maxProfit,
+    ...data
+  }
+}

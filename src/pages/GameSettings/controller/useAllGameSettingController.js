@@ -18,7 +18,7 @@ export const useAllGameSettingController = () => {
   const [data, setData] = useState([])
   const [allAvailableCurrency, setAllAvailableCurrency] = useState([])
   const editGameSettingHandler = (index) => {
-    navigate(ROUTE_PATHS.editGameSettings, { state: allGameSetting?.filter(game => game.gameId === '5')?.[index] })
+    navigate(ROUTE_PATHS.editGameSettings, { state: allGameSetting[index] })
   }
   useEffect(() => {
     dispatch(fetchAllGameSetting())

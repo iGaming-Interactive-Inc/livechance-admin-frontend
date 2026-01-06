@@ -47,7 +47,7 @@ const EditGameSettings = () => {
             borderStyle: 'solid none',
             borderWidth: '2px 1px'
           }}
-          title={`Edit ${capitalize(state.gameDetails.name)} Setting`}
+          title={`Edit ${state && state?.gameDetails ? capitalize(state?.gameDetails.name) : ''} Setting`}
         />
         <div style={{ margin: '10px 15px' }}>
           {currencies?.map(currency => (
@@ -107,8 +107,8 @@ const EditGameSettings = () => {
               error={errors.houseEdge}
               helperText={errors.houseEdge}
             /> */}
-            {
-            state.gameDetails.name === 'atomicRoulette' &&
+            {/* {
+            state && state?.gameDetails.name === 'atomicRoulette' &&
               <CustomTextField
                 type='number'
                 label={t('tipsHouseEdge')}
@@ -121,44 +121,48 @@ const EditGameSettings = () => {
                 error={errors.tipHouseEdge}
                 helperText={errors.tipHouseEdge}
               />
-              }
-            <CustomTextField
-              type='number'
-              label={t('Min Odds')}
-              placeholder={t('Min Odds')}
-              disabled
-              variant='outlined'
-              id='minOdds'
-              name='minOdds'
-              value={values.minOdds}
-              onChange={handleChange}
-              error={errors.minOdds}
-              helperText={errors.minOdds}
-            />
-            <CustomTextField
-              type='number'
-              label={t('Max Odds')}
-              placeholder={t('Max Odds')}
-              variant='outlined'
-              id='maxOdds'
-              name='maxOdds'
-              value={values.maxOdds}
-              onChange={handleChange}
-              error={errors.maxOdds}
-              helperText={errors.maxOdds}
-            />
-            <CustomTextField
-              type='number'
-              label={t('Min Auto Rate')}
-              placeholder={t('Min Auto Rate')}
-              variant='outlined'
-              id='minAutoRate'
-              name='minAutoRate'
-              value={values.minAutoRate}
-              onChange={handleChange}
-              error={errors.minAutoRate}
-              helperText={errors.minAutoRate}
-            />
+              } */}
+            {
+            state && !state?.gameDetails.name === 'atomicRoulette' &&
+            <>
+              <CustomTextField
+                type='number'
+                label={t('Min Odds')}
+                placeholder={t('Min Odds')}
+                disabled
+                variant='outlined'
+                id='minOdds'
+                name='minOdds'
+                value={values.minOdds}
+                onChange={handleChange}
+                error={errors.minOdds}
+                helperText={errors.minOdds}
+              />
+              <CustomTextField
+                type='number'
+                label={t('Max Odds')}
+                placeholder={t('Max Odds')}
+                variant='outlined'
+                id='maxOdds'
+                name='maxOdds'
+                value={values.maxOdds}
+                onChange={handleChange}
+                error={errors.maxOdds}
+                helperText={errors.maxOdds}
+              />
+              <CustomTextField
+                type='number'
+                label={t('Min Auto Rate')}
+                placeholder={t('Min Auto Rate')}
+                variant='outlined'
+                id='minAutoRate'
+                name='minAutoRate'
+                value={values.minAutoRate}
+                onChange={handleChange}
+                error={errors.minAutoRate}
+                helperText={errors.minAutoRate}
+              />
+            </>}
           </FormContainer>
 
           <CustomButton
@@ -169,13 +173,13 @@ const EditGameSettings = () => {
             {loading
               ? (
                 <AppLoader variant={LOADER_TYPE.PULSE} size={5} />
-                )
+              )
               : (
                 <CustomTypography
                   sx={{ fontWeight: 'bold' }}
                   value={t('Submit')}
                 />
-                )}
+              )}
           </CustomButton>
         </div>
       </Card>
