@@ -106,7 +106,8 @@ const TABLE_CELL_TYPE = {
   deleteAndViewButton: 'deleteAndViewButton',
   stopPlayAndDeleteButton: 'stopPlayAndDeleteButton',
   video: 'video',
-  nestedValue: 'nestedValue'
+  nestedValue: 'nestedValue',
+  nestedObjectWallet: 'nestedObjectWallet'
 }
 
 /* ==========================================================================
