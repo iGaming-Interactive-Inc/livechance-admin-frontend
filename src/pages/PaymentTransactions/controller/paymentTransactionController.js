@@ -39,10 +39,16 @@ export const usePaymentTransactionController = () => {
       value: 'transactionId',
       type: TABLE_CELL_TYPE.text
     },
+    // {
+    //   id: uuidv4(),
+    //   label: t('actioneeId'),
+    //   value: 'actioneeId',
+    //   type: TABLE_CELL_TYPE.text
+    // },
     {
       id: uuidv4(),
-      label: t('actioneeId'),
-      value: 'actioneeId',
+      label: t('transactionType'),
+      value: 'transactionType',
       type: TABLE_CELL_TYPE.text
     },
     {
@@ -54,35 +60,14 @@ export const usePaymentTransactionController = () => {
     },
     {
       id: uuidv4(),
-      label: t('createdAt'),
-      value: 'createdAt',
-      type: TABLE_CELL_TYPE.date
-    },
-    {
-      id: uuidv4(),
       label: t('currency'),
-      value: 'targetWallet',
-      value2: 'sourceWallet',
-      key: 'currency',
-      subKey: 'code',
-      type: TABLE_CELL_TYPE.nestedObjectWallet
+      value: 'currency.code',
+      type: TABLE_CELL_TYPE.nestedValue
     },
     {
       id: uuidv4(),
       label: t('amount'),
       value: 'amount',
-      type: TABLE_CELL_TYPE.text
-    },
-    // {
-    //   id: uuidv4(),
-    //   label: t('amountInUSD'),
-    //   value: 'convertedAmount',
-    //   type: TABLE_CELL_TYPE.text
-    // },
-    {
-      id: uuidv4(),
-      label: t('transactionType'),
-      value: 'transactionType',
       type: TABLE_CELL_TYPE.text
     },
     {
@@ -96,8 +81,13 @@ export const usePaymentTransactionController = () => {
       label: t('status'),
       value: 'status',
       type: TABLE_CELL_TYPE.text
-    }
-
+    },
+    {
+      id: uuidv4(),
+      label: t('createdAt'),
+      value: 'createdAt',
+      type: TABLE_CELL_TYPE.date
+    },
   ]
 
   useEffect(() => {
@@ -165,7 +155,7 @@ export const usePaymentTransactionController = () => {
     if (allTransactionsData) {
       const formattedData = allTransactionsData.rows.map(transaction => ({
         ...transaction,
-        currency: transaction?.sourceWallet?.currency?.code || transaction?.targetWallet?.currency?.code
+        // currency: transaction?.sourceWallet?.currency?.code || transaction?.targetWallet?.currency?.code
       }))
       setCurrentPageRows(formattedData)
     }
