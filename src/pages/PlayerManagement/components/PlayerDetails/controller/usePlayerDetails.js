@@ -325,11 +325,8 @@ export const usePlayerDetails = () => {
     {
       id: uuidv4(),
       label: t('currency'),
-      value: 'targetWallet',
-      value2: 'sourceWallet',
-      key: 'currency',
-      subKey: 'code',
-      type: TABLE_CELL_TYPE.nestedObjectWallet
+      value: 'currency.code',
+      type: TABLE_CELL_TYPE.nestedValue
     },
     {
       id: uuidv4(),
@@ -683,7 +680,7 @@ export const usePlayerDetails = () => {
     if (allTransactionsData) {
       const formattedData = allTransactionsData.rows.map(transaction => ({
         ...transaction,
-        currency: transaction?.sourceWallet?.currency?.code || transaction?.targetWallet?.currency?.code
+        // currency: transaction?.sourceWallet?.currency?.code || transaction?.targetWallet?.currency?.code
       }))
       setCurrentPageRows(formattedData)
     }
