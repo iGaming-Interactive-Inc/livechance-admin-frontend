@@ -50,10 +50,10 @@ const CellType = ({ column, row }) => {
     return cellData
       ? (
         <CustomTypography value={cellData} />
-        )
+      )
       : (
         <CustomTypography value='-' />
-        )
+      )
   } else {
     cellData = row[column.value] || (column.parent ? row[column.parent][column.value] : '')
   }
@@ -75,8 +75,8 @@ const CellType = ({ column, row }) => {
             value={
               cellData
                 ? column.trueLabel
-                    ? column.trueLabel
-                    : 'Active'
+                  ? column.trueLabel
+                  : 'Active'
                 : column.falseLabel
                   ? column.falseLabel
                   : 'Inactive'
@@ -100,8 +100,8 @@ const CellType = ({ column, row }) => {
             value={
               cellData
                 ? column.trueLabel
-                    ? column.trueLabel
-                    : 'Enabled'
+                  ? column.trueLabel
+                  : 'Enabled'
                 : column.falseLabel
                   ? column.falseLabel
                   : 'Disabled'
@@ -163,10 +163,10 @@ const CellType = ({ column, row }) => {
               .local()
               .format(column.format || 'MMM Do YYYY , HH:mm')}
           />
-          )
+        )
         : (
           <CustomTypography value='-' />
-          )
+        )
 
     case TABLE_CELL_TYPE.text:
       return <CustomTypography value={cellData} />
@@ -273,7 +273,7 @@ const CellType = ({ column, row }) => {
                 }}
                 onClick={() => column.onClick(row, ACTION_TYPE.delete)}
               />
-              )
+            )
             : (
               <CheckIcon
                 sx={{
@@ -282,7 +282,7 @@ const CellType = ({ column, row }) => {
                 }}
                 onClick={() => column.onClick(row, ACTION_TYPE.delete)}
               />
-              )}
+            )}
           <DeleteIcon
             sx={{
               ...actionIconStyles,
@@ -305,7 +305,7 @@ const CellType = ({ column, row }) => {
                 }}
                 onClick={() => column.onClick(row, ACTION_TYPE.delete)}
               />
-              )
+            )
             : (
               <CheckIcon
                 sx={{
@@ -314,7 +314,7 @@ const CellType = ({ column, row }) => {
                 }}
                 onClick={() => column.onClick(row, ACTION_TYPE.delete)}
               />
-              )}
+            )}
           <DeleteIcon
             sx={{
               ...actionIconStyles,
@@ -386,7 +386,7 @@ const CellType = ({ column, row }) => {
                 }}
                 onClick={() => column.onClick(row, ACTION_TYPE.delete)}
               />
-              )
+            )
             : (
               <CheckIcon
                 sx={{
@@ -395,7 +395,7 @@ const CellType = ({ column, row }) => {
                 }}
                 onClick={() => column.onClick(row, ACTION_TYPE.delete)}
               />
-              )}
+            )}
         </div>
       )
 
@@ -411,7 +411,7 @@ const CellType = ({ column, row }) => {
                 }}
                 onClick={() => column.onClick(row, ACTION_TYPE.delete)}
               />
-              )
+            )
             : (
               <CheckIcon
                 sx={{
@@ -420,7 +420,7 @@ const CellType = ({ column, row }) => {
                 }}
                 onClick={() => column.onClick(row, ACTION_TYPE.delete)}
               />
-              )}
+            )}
         </div>
       )
 
@@ -448,8 +448,8 @@ const CellType = ({ column, row }) => {
             onClick={() => column.onClick(row, ACTION_TYPE.view)}
           />
           {column?.disable?.includes(DISABLE_ACTION_CELL.check) ||
-          (row.id === '1' &&
-            row?.role?.name === ROLE_NAMES.superAdministrator)
+            (row.id === '1' &&
+              row?.role?.name === ROLE_NAMES.superAdministrator)
             ? null
             : row[
               activeKey
@@ -462,7 +462,7 @@ const CellType = ({ column, row }) => {
                   }}
                   onClick={() => column.onClick(row, ACTION_TYPE.delete)}
                 />
-                )
+              )
               : (
                 <CheckIcon
                   sx={{
@@ -471,7 +471,7 @@ const CellType = ({ column, row }) => {
                   }}
                   onClick={() => column.onClick(row, ACTION_TYPE.delete)}
                 />
-                )}
+              )}
           {column.showDeposit &&
             <AddCardIcon
               sx={{
@@ -495,7 +495,7 @@ const CellType = ({ column, row }) => {
                 }}
                 onClick={() => column.onClick(row, ACTION_TYPE.update)}
               />
-              )
+            )
             : (
               <PlayArrowIcon
                 sx={{
@@ -504,7 +504,7 @@ const CellType = ({ column, row }) => {
                 }}
                 onClick={() => column.onClick(row, ACTION_TYPE.update)}
               />
-              )}
+            )}
           <DeleteIcon
             sx={{
               ...actionIconStyles,
@@ -548,6 +548,28 @@ const CellType = ({ column, row }) => {
 
         </div>
       )
+    case TABLE_CELL_TYPE.dropdownOptions:
+      return (
+        <select
+          value={cellData || column?.defaultValue || ''}
+          onChange={(e) => {
+            console.log('Selected Option:', e.target.value)
+            column?.onChange && column.onChange(row, e.target.value)
+          }}
+          style={{
+            padding: '6px',
+            borderRadius: '6px',
+            cursor: 'pointer'
+          }}
+        >
+          {column?.options?.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
+        </select>
+      )
+
 
     default:
       return cellData

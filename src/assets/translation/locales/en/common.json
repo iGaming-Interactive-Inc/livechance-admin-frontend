@@ -444,5 +444,7 @@
   "crash": "Crash",
   "dice": "Dice",
   "blackjack": "Blackjack",
-  "roulette": "Roulette"
+  "roulette": "Roulette",
+  "rtp": "RTP",
+  "providerType": "Provider Type"
 }

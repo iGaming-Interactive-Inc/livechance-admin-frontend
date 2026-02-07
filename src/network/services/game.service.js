@@ -227,3 +227,11 @@ export const settleHostTipsService = (data) => {
     params: data
   })
 }
+
+export const updateCasinoGameProviderTypeService = (data) => {
+  return axiosInstance(METHOD_TYPES.put, '/vegas-software/update-casino-game-providerType', data, {
+    server: microServices.USER_URL,
+    loader: LOADER_HANDLER_TYPES.submit,
+    successMessage: 'Game provider type updated successfully'
+  })
+}

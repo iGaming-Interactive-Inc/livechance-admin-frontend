@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { v4 as uuidv4 } from 'uuid'
 import { useNavigate } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
-import { ACTION_TYPE, TABLE_CELL_TYPE } from 'utils/constants/index'
-import { fetchCasinoGames, loadCasinoGames, updateCasinoGameStatus } from 'redux-thunk/thunk/gameSetting'
+import { ACTION_TYPE, providerType, TABLE_CELL_TYPE } from 'utils/constants/index'
+import { fetchCasinoGames, loadCasinoGames, updateCasinoGameProviderType, updateCasinoGameStatus } from 'redux-thunk/thunk/gameSetting'
 
 export const useCasinoGamesController = () => {
   const { t } = useTranslation()
@@ -63,6 +63,13 @@ export const useCasinoGamesController = () => {
     },
     {
       id: uuidv4(),
+      label: t('rtp'),
+      value: 'rtp',
+      key: 'rtp',
+      type: TABLE_CELL_TYPE.text
+    },
+    {
+      id: uuidv4(),
       label: t('status'),
       value: 'status',
       type: TABLE_CELL_TYPE.status
@@ -73,7 +80,19 @@ export const useCasinoGamesController = () => {
       activeKey: 'status',
       type: TABLE_CELL_TYPE.actionEnableDisableCell,
       onClick: enableDisableHandler
+    },
+    {
+      id: uuidv4(),
+      label: t('providerType'),
+      type: TABLE_CELL_TYPE.dropdownOptions,
+      value: 'providerTypeId', // key from row
+      defaultValue: 'pending',
+      options: providerType,
+      onChange: (data,row) => {
+        updateProviderTypeHandler(data,row)
+      }
     }
+
   ]
 
   const handleRowChange = (e) => {
@@ -157,6 +176,25 @@ export const useCasinoGamesController = () => {
           status: !selectedGame.status
         },
         handleDialogClose,
+        onSuccess: refetchCasinoGamesList
+      })
+    )
+  }
+
+  const updateProviderTypeHandler = (data,row) => {
+     setSelectedGame(data)
+    // Map selected value to providerType id using constants
+    const selected = providerType.find((pt) => pt?.id === row || pt?.name === row || pt?.value === row)
+    const providerTypeId = selected?.id
+
+    if (!providerTypeId) return
+
+    dispatch(
+      updateCasinoGameProviderType({
+        data: {
+          gameId: data.id,
+          providerTypeId
+        },
         onSuccess: refetchCasinoGamesList
       })
     )

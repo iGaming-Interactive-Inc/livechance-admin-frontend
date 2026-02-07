@@ -107,7 +107,8 @@ const TABLE_CELL_TYPE = {
   stopPlayAndDeleteButton: 'stopPlayAndDeleteButton',
   video: 'video',
   nestedValue: 'nestedValue',
-  nestedObjectWallet: 'nestedObjectWallet'
+  nestedObjectWallet: 'nestedObjectWallet',
+  dropdownOptions: 'dropdownOptions',
 }
 
 /* ==========================================================================
@@ -402,5 +403,43 @@ export const WalletFilterOptions = [
     id: '2',
     label: 'Blue Chip',
     value: '2'
+  }
+]
+
+export const providerType = [
+  {
+    id: 1,
+    name: 'slots',
+    value: '1',
+    label: 'Slots',
+    rtp: '96%' // RTP can be a string or a number depending on how you want to represent it
+  },
+  {
+    id: 2,
+    name: 'roulette',
+    value: '2',
+    label: 'Roulette',
+    rtp: '96%' // RTP can be a string or a number depending on how you want to represent it
+  },
+  {
+    id: 3,
+    name: 'blackjack',
+    value: '3',
+    label: 'Blackjack',
+    rtp: '96%' // RTP can be a string or a number depending on how you want to represent it
+  },
+  {
+    id: 4,
+    name: 'baccarat',
+    value: '4',
+    label: 'Baccarat',
+    rtp: '96%' // RTP can be a string or a number depending on how you want to represent it
+  },
+  {
+    id: 5,
+    name: 'game-shows',
+    value: '5',
+    label: 'Game Shows',
+    rtp: '96%' // RTP can be a string or a number depending on how you want to represent it
   }
 ]
