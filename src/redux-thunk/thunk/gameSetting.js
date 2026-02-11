@@ -1,6 +1,6 @@
 import { createAsyncThunk } from '@reduxjs/toolkit'
 import { getAllCurrenciesService } from 'network/services/currency.service'
-import { getAllGameSettingsService, updateGameSettingsService, getAllGamesService, getAllSportsbookGamesService, getGamesProviderService, getGamesAggregatorsService, getSportsbettingTransactionsService, getCasinoTransactionsService, updateGameStatusService, updateGameProviderStatusService, getCasinoGamesService, loadCasinoGamesService, updateCasinoGameStatusService, createGameCategoryService, updateGameCategoryService, updateCategorySortOrderService, updateCasinoCategoryStatusService, getCasinoCatagoriesService, createGameCategoryAssetService, getAllSmartSoftCasinoGamesService, getHostTransactionsService, getHostTipTransactionsService, updateGamesSortOrderService, addCountryService, getHostSettledTipTransactionsService, getHostUnSettledTipsService, settleHostTipsService, updateCasinoGameProviderTypeService } from 'network/services/game.service'
+import { getAllGameSettingsService, updateGameSettingsService, getAllGamesService, getAllSportsbookGamesService, getGamesProviderService, getGamesAggregatorsService, getSportsbettingTransactionsService, getCasinoTransactionsService, updateGameStatusService, updateGameProviderStatusService, getCasinoGamesService, loadCasinoGamesService, updateCasinoGameStatusService, createGameCategoryService, updateGameCategoryService, updateCategorySortOrderService, updateCasinoCategoryStatusService, getCasinoCatagoriesService, createGameCategoryAssetService, getAllSmartSoftCasinoGamesService, getHostTransactionsService, getHostTipTransactionsService, updateGamesSortOrderService, addCountryService, getHostSettledTipTransactionsService, getHostUnSettledTipsService, settleHostTipsService, updateCasinoGameProviderTypeService, updateCasinoGameRtpService } from 'network/services/game.service'
 
 /**
  * Fetch all game settings
@@ -412,6 +412,19 @@ export const updateCasinoGameProviderType = createAsyncThunk(
     try {
       const res = await updateCasinoGameProviderTypeService(data)
       onSuccess()
+      return res
+    } catch (error) {
+      return thunkApi.rejectWithValue(error[0].description)
+    }
+  }
+)
+
+export const updateCasinoGameRtp = createAsyncThunk(
+  'update/casino-game-rtp',
+  async ({ data, onSuccess }, thunkApi) => {
+    try {
+      const res = await updateCasinoGameRtpService(data)
+      onSuccess && onSuccess()
       return res
     } catch (error) {
       return thunkApi.rejectWithValue(error[0].description)

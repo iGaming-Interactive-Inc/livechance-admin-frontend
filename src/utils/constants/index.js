@@ -92,6 +92,7 @@ const TABLE_CELL_TYPE = {
   color: 'color',
   crashMultiplier: 'crashMultiplier',
   updateIconButton: 'updateIconButton',
+  updateTextClickable: 'updateTextClickable',
   deleteIconButton: 'deleteIconButton',
   actionCell: 'actionCell',
   editAndDisableCell: 'editAndDisableCell',

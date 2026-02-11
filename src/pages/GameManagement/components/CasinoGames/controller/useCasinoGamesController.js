@@ -4,7 +4,7 @@ import { v4 as uuidv4 } from 'uuid'
 import { useNavigate } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { ACTION_TYPE, providerType, TABLE_CELL_TYPE } from 'utils/constants/index'
-import { fetchCasinoGames, loadCasinoGames, updateCasinoGameProviderType, updateCasinoGameStatus } from 'redux-thunk/thunk/gameSetting'
+import { fetchCasinoGames, loadCasinoGames, updateCasinoGameProviderType, updateCasinoGameStatus, updateCasinoGameRtp } from 'redux-thunk/thunk/gameSetting'
 
 export const useCasinoGamesController = () => {
   const { t } = useTranslation()
@@ -66,7 +66,8 @@ export const useCasinoGamesController = () => {
       label: t('rtp'),
       value: 'rtp',
       key: 'rtp',
-      type: TABLE_CELL_TYPE.text
+      type: TABLE_CELL_TYPE.updateTextClickable,
+      onClick: (row) => updateRtpHandler(row)
     },
     {
       id: uuidv4(),
@@ -195,6 +196,23 @@ export const useCasinoGamesController = () => {
           gameId: data.id,
           providerTypeId
         },
+        onSuccess: refetchCasinoGamesList
+      })
+    )
+  }
+
+  const updateRtpHandler = (row) => {
+    const current = Number(row.rtp)
+    const input = window.prompt(t('rtp'), Number.isFinite(current) ? String(current) : '95')
+    if (input == null) return
+    const newRtp = Number(input)
+    if (Number.isNaN(newRtp) || newRtp < 0 || newRtp > 100) {
+      // simple validation; optionally show toast
+      return
+    }
+    dispatch(
+      updateCasinoGameRtp({
+        data: { gameId: row.id, rtp: newRtp },
         onSuccess: refetchCasinoGamesList
       })
     )

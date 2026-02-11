@@ -235,3 +235,11 @@ export const updateCasinoGameProviderTypeService = (data) => {
     successMessage: 'Game provider type updated successfully'
   })
 }
+
+export const updateCasinoGameRtpService = (data) => {
+  return axiosInstance(METHOD_TYPES.put, '/vegas-software/update-casino-game-rtp', data, {
+    server: microServices.USER_URL,
+    loader: LOADER_HANDLER_TYPES.submit,
+    successMessage: 'Game RTP updated successfully'
+  })
+}

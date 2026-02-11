@@ -233,6 +233,16 @@ const CellType = ({ column, row }) => {
         />
       )
 
+    case TABLE_CELL_TYPE.updateTextClickable:
+      return (
+        <span
+          style={{ cursor: 'pointer', textDecoration: 'underline' }}
+          onClick={() => column.onClick(row)}
+        >
+          {String(cellData ?? '-')}
+        </span>
+      )
+
     case TABLE_CELL_TYPE.crmTemplateAction:
       return (
         <div style={{ display: 'flex', columnGap: '10px' }}>
