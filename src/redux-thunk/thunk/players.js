@@ -19,6 +19,7 @@ import {
   getEmailsDetailService,
   sendEmailToPlayersService,
   updateWithdrawStatusService,
+  updateWhitelistStatusService,
   sendAnnouncementToPlayersService
 } from 'network/services/players.service'
 
@@ -159,6 +160,19 @@ export const updateWithdrawDetails = createAsyncThunk(
   async ({ data, onSuccess }, thunkApi) => {
     try {
       const res = await updateWithdrawStatusService(data)
+      onSuccess()
+      return res
+    } catch (error) {
+      return thunkApi.rejectWithValue(error[0].description)
+    }
+  }
+)
+
+export const updateWhitelistDetails = createAsyncThunk(
+  'update/whitelistDetails',
+  async ({ data, onSuccess }, thunkApi) => {
+    try {
+      const res = await updateWhitelistStatusService(data)
       onSuccess()
       return res
     } catch (error) {

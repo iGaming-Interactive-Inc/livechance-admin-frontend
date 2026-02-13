@@ -90,6 +90,14 @@ export const updateWithdrawStatusService = (data) => {
   })
 }
 
+export const updateWhitelistStatusService = (data) => {
+  return axiosInstance(METHOD_TYPES.put, '/users/update-whitelist', data, {
+    server: microServices.USER_URL,
+    loader: LOADER_HANDLER_TYPES.submit,
+    successMessage: 'Whitelist status updated successfully'
+  })
+}
+
 export const getPlayerCommentDetailService = (userId) => {
   return axiosInstance(METHOD_TYPES.get, '/users/comments', {}, {
     server: microServices.USER_URL,

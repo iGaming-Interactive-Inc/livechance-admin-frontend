@@ -446,5 +446,7 @@
   "blackjack": "Blackjack",
   "roulette": "Roulette",
   "rtp": "RTP",
-  "providerType": "Provider Type"
+  "providerType": "Provider Type",
+  "whitelisted": "Is Whitelisted",
+  "withdrawAllowed": "Withdrawal Allowed"
 }

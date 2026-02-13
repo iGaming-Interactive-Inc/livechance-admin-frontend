@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { v4 as uuidv4 } from 'uuid'
 import { useNavigate } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
-import { fetchAllPlayers, updatePlayerStatus } from 'redux-thunk/thunk/players'
+import { fetchAllPlayers, updatePlayerStatus, updateWithdrawDetails, updateWhitelistDetails } from 'redux-thunk/thunk/players'
 import { ACTION_TYPE, TABLE_CELL_TYPE } from 'utils/constants/index'
 import { getValidFilters, filterValues } from 'utils/common-function/index'
 
@@ -80,6 +80,30 @@ export const useAllPlayersController = () => {
     )
   }
 
+  const updateWhitelistHandler = (player) => {
+    dispatch(
+      updateWhitelistDetails({
+        data: {
+          userId: player.id,
+          whitelisted: !player.whitelisted
+        },
+        onSuccess: refetchPlayerList
+      })
+    )
+  }
+
+  const updateWithdrawHandler = (player) => {
+    dispatch(
+      updateWithdrawDetails({
+        data: {
+          userId: player.id,
+          isWithdraw: !player.isWithdrawEnabled
+        },
+        onSuccess: refetchPlayerList
+      })
+    )
+  }
+
   const tableColumns = [
     {
       id: uuidv4(),
@@ -116,6 +140,22 @@ export const useAllPlayersController = () => {
       label: t('status'),
       value: 'active',
       type: TABLE_CELL_TYPE.status
+    },
+    {
+      id: uuidv4(),
+      label: t('whitelisted'),
+      value: 'whitelisted',
+      type: TABLE_CELL_TYPE.actionEnableDisableCell,
+      activeKey: 'whitelisted',
+      onClick: updateWhitelistHandler
+    },
+    {
+      id: uuidv4(),
+      label: t('withdrawAllowed'),
+      value: 'isWithdrawEnabled',
+      type: TABLE_CELL_TYPE.actionEnableDisableCell,
+      activeKey: 'isWithdrawEnabled',
+      onClick: updateWithdrawHandler
     },
     {
       id: uuidv4(),
@@ -249,6 +289,8 @@ export const useAllPlayersController = () => {
     onResetFilterHandler,
     playerStatusFilterOption,
     updateStatusHandler,
+    updateWhitelistHandler,
+    updateWithdrawHandler,
     datePickerHandler
   }
 }
