@@ -813,6 +813,23 @@ export const usePlayerDetails = () => {
     }))
   }
 
+  const handleKycToggle = () => {
+    const isApproved = playerDetail?.sumsubKycStatus?.basicKyc === 'completed'
+    const newStatus = isApproved
+      ? { basicKyc: '', advancedKyc: '' }
+      : { basicKyc: 'completed', advancedKyc: 'completed' }
+
+    dispatch(updatePlayer({
+      payload: {
+        id: userId,
+        sumsubKycStatus: newStatus
+      },
+      onSuccess: () => {
+        refetchPlayerDetails()
+      }
+    }))
+  }
+
   const handleBonusRowChange = (e) => {
     const limit = e.target.value
     setRowsBonusPerPage(limit)
@@ -1362,6 +1379,7 @@ export const usePlayerDetails = () => {
     transactionTypeFilterOptions,
     actionTypeFilterOptions,
     handleWithdraw,
+    handleKycToggle,
     currentAnnouncementRows,
     announcementsTableColumns,
     currentAnnouncementPage,

@@ -153,6 +153,7 @@ const PlayerDetails = () => {
     transactionTypeFilterOptions,
     actionTypeFilterOptions,
     handleWithdraw,
+    handleKycToggle,
     currentAnnouncementRows,
     announcementsTableColumns,
     // currentAnnouncementPage,
@@ -290,10 +291,19 @@ const PlayerDetails = () => {
                             <TableCell variant='head'>Blockchain Address</TableCell>
                             <TableCell>{playerDetail.ethereumAddress || '-'}</TableCell>
                           </TableRow>
-                          {/* <TableRow>
+                          <TableRow>
                             <TableCell variant='head'>KYC Status</TableCell>
-                            <TableCell>{playerDetail.sumsubKycStatus || '-'}</TableCell>
-                          </TableRow> */}
+                            <TableCell>
+                              {playerDetail.sumsubKycStatus?.basicKyc === 'completed' ? 'Approved' : (playerDetail.sumsubKycStatus?.basicKyc || 'Not Started')}
+                              <CustomButton
+                                size='small'
+                                sx={{ marginLeft: '10px' }}
+                                onClick={handleKycToggle}
+                              >
+                                {playerDetail.sumsubKycStatus?.basicKyc === 'completed' ? 'Reset KYC' : 'Approve KYC'}
+                              </CustomButton>
+                            </TableCell>
+                          </TableRow>
                           <TableRow>
                             <TableCell variant='head'>Status</TableCell>
                             <TableCell>{playerDetail.active ? 'Active' : 'In-Active'}</TableCell>
