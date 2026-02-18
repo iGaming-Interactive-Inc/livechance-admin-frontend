@@ -359,6 +359,11 @@ export const routerList = [
     hasAuth: true
   },
   {
+    path: ROUTE_PATHS.breezePayouts,
+    component: lazy(() => import('pages/BreezePayouts')),
+    hasAuth: true
+  },
+  {
     path: ROUTE_PATHS.assets,
     component: lazy(() => import('pages/AssetsManagement')),
     hasAuth: true

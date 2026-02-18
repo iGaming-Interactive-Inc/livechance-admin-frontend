@@ -377,6 +377,32 @@ const CellType = ({ column, row }) => {
         )
       )
 
+    case TABLE_CELL_TYPE.breezePayoutAction:
+      return (
+        cellData === 'pending' && (
+          <div style={{ display: 'flex', columnGap: '10px' }}>
+            <Tooltip title='Release payout' placement='left'>
+              <CheckIcon
+                sx={{
+                  ...actionIconStyles,
+                  background: (theme) => theme.colors.shamrockGreen
+                }}
+                onClick={() => column.onClick(row.paymentGatewayTxnId, 'release')}
+              />
+            </Tooltip>
+            <Tooltip title='Decline payout' placement='left'>
+              <CloseIcon
+                sx={{
+                  ...actionIconStyles,
+                  background: (theme) => theme.colors.darkRed
+                }}
+                onClick={() => column.onClick(row.paymentGatewayTxnId, 'decline')}
+              />
+            </Tooltip>
+          </div>
+        )
+      )
+
     case TABLE_CELL_TYPE.editAndDisableCell:
       return (
         <div style={{ display: 'flex', columnGap: '10px', justifyContent: 'center' }}>

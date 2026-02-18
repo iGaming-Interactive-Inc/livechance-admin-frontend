@@ -3,14 +3,16 @@ import {
   fetchAllTransactions,
   fetchAllWithdrawRequests,
   fetchAllPaymentTransactions,
-  fetchBalanceAdjustment
+  fetchBalanceAdjustment,
+  fetchAllBreezePayouts
 } from 'redux-thunk/thunk/transactions'
 
 const initialState = {
   allTransactions: null,
   allWithdrawRequests: null,
   allPaymentTransactions: null,
-  balanceTransactions: null
+  balanceTransactions: null,
+  allBreezePayouts: null
 }
 
 const transactionSlice = createSlice({
@@ -40,6 +42,12 @@ const transactionSlice = createSlice({
         return {
           ...state,
           balanceTransactions: action.payload
+        }
+      })
+      .addCase(fetchAllBreezePayouts.fulfilled, (state, action) => {
+        return {
+          ...state,
+          allBreezePayouts: action.payload
         }
       })
   }
