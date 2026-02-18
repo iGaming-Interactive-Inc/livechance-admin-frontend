@@ -110,6 +110,7 @@ const TABLE_CELL_TYPE = {
   nestedValue: 'nestedValue',
   nestedObjectWallet: 'nestedObjectWallet',
   dropdownOptions: 'dropdownOptions',
+  breezePayoutAction: 'breezePayoutAction',
 }
 
 /* ==========================================================================
@@ -198,6 +199,7 @@ const ROUTE_PATHS = {
   createCrmTemplate: '/crm-template/create',
   editCrmTemplate: '/crm-template/:crmTemplateId/edit',
   withdrawRequests: '/withdraw-requests',
+  breezePayouts: '/breeze-payouts',
   bonus: '/bonus',
   otherBonus: '/other-bonuses',
   createOtherBonus: '/bonus/other/create',
@@ -271,6 +273,7 @@ export const ROUTES_NAME = {
   [ROUTE_PATHS.sponsors]: 'sponsors',
   [ROUTE_PATHS.bonus]: 'bonusSetting',
   [ROUTE_PATHS.withdrawRequests]: 'withdrawRequests',
+  [ROUTE_PATHS.breezePayouts]: 'breezePayouts',
   [ROUTE_PATHS.paymentTransactions]: 'paymentTransactions',
   [ROUTE_PATHS.banners]: 'banners',
 

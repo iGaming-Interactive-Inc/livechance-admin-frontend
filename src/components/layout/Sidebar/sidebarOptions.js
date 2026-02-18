@@ -399,6 +399,13 @@ export const sidebarOptions = [
   },
   {
     key: uuidv4(),
+    label: 'Breeze Payouts',
+    path: ROUTE_PATHS.breezePayouts,
+    icon: PaidOutlinedIcon,
+    subMenus: []
+  },
+  {
+    key: uuidv4(),
     label: 'imageGallery',
     path: ROUTE_PATHS.assets,
     icon: CollectionsIcon,

@@ -6,6 +6,11 @@ import {
   rejectWithdrawRequestService,
   getAllPaymentTransactionsService
 } from 'network/services/transaction.service'
+import {
+  getAllBreezePayoutsService,
+  releaseBreezePayoutService,
+  declineBreezePayoutService
+} from 'network/services/breezePayout.service'
 import { manualWalletDepositService } from 'network/services/wallet.service'
 import { fetchPlayerDetails } from './players'
 
@@ -79,6 +84,44 @@ export const rejectWithdrawRequest = createAsyncThunk(
       return res
     } catch (error) {
       return thunkApi.rejectWithValue(error[0].description)
+    }
+  }
+)
+
+export const fetchAllBreezePayouts = createAsyncThunk(
+  'fetch/allBreezePayouts',
+  async (data, thunkApi) => {
+    try {
+      const res = await getAllBreezePayoutsService(data)
+      return res
+    } catch (error) {
+      return thunkApi.rejectWithValue(error[0]?.description || error.message)
+    }
+  }
+)
+
+export const releaseBreezePayout = createAsyncThunk(
+  'release/breezePayout',
+  async ({ paymentGatewayTxnId, onSuccess }, thunkApi) => {
+    try {
+      const res = await releaseBreezePayoutService({ paymentGatewayTxnId })
+      onSuccess()
+      return res
+    } catch (error) {
+      return thunkApi.rejectWithValue(error[0]?.description || error.message)
+    }
+  }
+)
+
+export const declineBreezePayout = createAsyncThunk(
+  'decline/breezePayout',
+  async ({ paymentGatewayTxnId, reason, onSuccess }, thunkApi) => {
+    try {
+      const res = await declineBreezePayoutService({ paymentGatewayTxnId, reason })
+      onSuccess()
+      return res
+    } catch (error) {
+      return thunkApi.rejectWithValue(error[0]?.description || error.message)
     }
   }
 )
