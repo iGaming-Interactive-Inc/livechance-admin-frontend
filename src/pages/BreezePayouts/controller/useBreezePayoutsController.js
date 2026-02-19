@@ -40,7 +40,6 @@ export const useBreezePayoutsController = () => {
 
   const statusFilterOption = [
     { id: uuidv4(), label: 'All', value: null },
-    { id: uuidv4(), label: 'Created', value: 'created' },
     { id: uuidv4(), label: 'Pending', value: 'pending' },
     { id: uuidv4(), label: 'Processing', value: 'processing' },
     { id: uuidv4(), label: 'Completed', value: 'completed' },
