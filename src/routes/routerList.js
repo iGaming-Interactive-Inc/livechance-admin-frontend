@@ -244,6 +244,11 @@ export const routerList = [
     hasAuth: true
   },
   {
+    path: ROUTE_PATHS.livestreams,
+    component: lazy(() => import('pages/LiveStreamManagement')),
+    hasAuth: true
+  },
+  {
     path: ROUTE_PATHS.influencers,
     component: lazy(() => import('pages/InfluencerPlayerManagement')),
     hasAuth: true

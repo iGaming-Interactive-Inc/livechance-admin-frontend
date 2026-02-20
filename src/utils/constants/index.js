@@ -145,6 +145,7 @@ const ROUTE_PATHS = {
   createInfluencer: '/influencers/create',
   editInfluencer: '/influencers/:userId/edit',
   userFeedbacks: '/feedbacks',
+  livestreams: '/livestreams',
 
   admins: '/system-manage/admins',
   roleManagement: '/system-manage/role-manage',
