@@ -1,5 +1,5 @@
 import { createAsyncThunk } from '@reduxjs/toolkit'
-import { addVideoToStreamDirectoryService, createLiveStreamsService, deleteLiveStreamsService, getAllLiveStreamsService, getAllVideosFromVideoDirectoryService, updateLiveStreamsService } from 'network/services/liveStreams.service'
+import { addVideoToStreamDirectoryService, createLiveStreamsService, deleteLiveStreamsService, endLiveStreamService, getActiveLiveStreamsService, getAllLiveStreamsService, getAllVideosFromVideoDirectoryService, updateLiveStreamsService } from 'network/services/liveStreams.service'
 
 /**
  * Get All Live Streams Thunk
@@ -90,6 +90,37 @@ export const deleteLiveStream = createAsyncThunk(
       const res = await deleteLiveStreamsService(meetingId)
       onSuccess()
       handleDialogClose()
+      return res
+    } catch (error) {
+      return thunkApi.rejectWithValue(error[0].description)
+    }
+  }
+)
+
+/**
+ * Get Active Live Streams Thunk
+ */
+export const fetchActiveLiveStreams = createAsyncThunk(
+  'fetch/activeLiveStreams',
+  async (data, thunkApi) => {
+    try {
+      const res = await getActiveLiveStreamsService(data)
+      return res
+    } catch (error) {
+      return thunkApi.rejectWithValue(error[0].description)
+    }
+  }
+)
+
+/**
+ * End Active Live Stream Thunk
+ */
+export const endActiveLiveStream = createAsyncThunk(
+  'end/activeLiveStream',
+  async ({ data, onSuccess }, thunkApi) => {
+    try {
+      const res = await endLiveStreamService(data)
+      onSuccess()
       return res
     } catch (error) {
       return thunkApi.rejectWithValue(error[0].description)

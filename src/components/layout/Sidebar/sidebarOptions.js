@@ -126,6 +126,13 @@ export const sidebarOptions = [
       }
     ]
   },
+  {
+    key: uuidv4(),
+    label: 'livestreams',
+    path: ROUTE_PATHS.livestreams,
+    icon: StreamIcon,
+    subMenus: []
+  },
   // {
   //   key: uuidv4(),
   //   label: 'hosts',

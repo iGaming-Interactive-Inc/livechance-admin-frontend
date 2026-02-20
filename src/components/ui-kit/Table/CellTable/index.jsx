@@ -124,14 +124,21 @@ const CellType = ({ column, row }) => {
         </div>
       )
     case TABLE_CELL_TYPE.button:
+      const resolvedButtonText = typeof column.buttonText === 'function'
+        ? column.buttonText(row)
+        : column.buttonText
+      const resolvedDisabled = typeof column.disabled === 'function'
+        ? column.disabled(row)
+        : column.disabled
       return (
         <div>
           <CustomButton
             size='small'
             id={column.buttonId}
             onClick={() => column.onClick(row)}
+            disabled={resolvedDisabled}
           >
-            {column.buttonText}
+            {resolvedButtonText}
           </CustomButton>
         </div>
       )

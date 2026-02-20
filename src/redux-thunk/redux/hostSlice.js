@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit'
 import { fetchAllHosts, fetchHostDetails, fetchOnlineHosts } from 'redux-thunk/thunk/hosts'
-import { fetchAllLiveStreams, fetchAllVideosFromVideoDirectory } from 'redux-thunk/thunk/liveStreams'
+import { fetchActiveLiveStreams, fetchAllLiveStreams, fetchAllVideosFromVideoDirectory } from 'redux-thunk/thunk/liveStreams'
 import { fetchLoginLogs } from 'redux-thunk/thunk/players'
 
 const initialState = {
@@ -11,7 +11,8 @@ const initialState = {
   onlineHostsCount: 0,
   loginLogsCount: 0,
   allLiveStreams: null,
-  liveStreamsDetail: null
+  liveStreamsDetail: null,
+  activeLiveStreams: null
 }
 
 const hostSlice = createSlice({
@@ -55,6 +56,12 @@ const hostSlice = createSlice({
         return {
           ...state,
           allLiveStreams: action.payload
+        }
+      })
+      .addCase(fetchActiveLiveStreams.fulfilled, (state, action) => {
+        return {
+          ...state,
+          activeLiveStreams: action.payload
         }
       })
   }

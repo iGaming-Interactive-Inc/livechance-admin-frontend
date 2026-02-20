@@ -72,3 +72,24 @@ export const deleteLiveStreamsService = (meetingId) => {
     params: { meetingId }
   })
 }
+
+/**
+ * Service to fetch active live streams
+ */
+export const getActiveLiveStreamsService = (data) => {
+  return axiosInstance(METHOD_TYPES.get, '/host/active-live-streams', {}, {
+    server: microServices.USER_URL,
+    loader: LOADER_HANDLER_TYPES.table,
+    params: data
+  })
+}
+
+/**
+ * Service to end a live stream
+ */
+export const endLiveStreamService = (data) => {
+  return axiosInstance(METHOD_TYPES.post, '/host/end-live-stream', data, {
+    server: microServices.USER_URL,
+    loader: LOADER_HANDLER_TYPES.submit
+  })
+}
