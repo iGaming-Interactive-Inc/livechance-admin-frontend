@@ -227,11 +227,6 @@ const ROUTE_PATHS = {
   notFound: '/not-found',
   paymentTransactions: '/payment-transactions',
 
-  onlineHost: '/online-host',
-  hosts: '/hosts',
-  hostDetail: '/host/:hostId/details',
-  createHost: '/host/create',
-  editHost: '/host/:hostId/edit',
   announcements: '/announcements',
   createAnnouncement: '/announcements/create',
   editAnnouncement: '/announcements/:announcementId/edit',
@@ -278,10 +273,6 @@ export const ROUTES_NAME = {
   [ROUTE_PATHS.paymentTransactions]: 'paymentTransactions',
   [ROUTE_PATHS.banners]: 'banners',
 
-  [ROUTE_PATHS.hosts]: 'hostList',
-  [ROUTE_PATHS.onlineHost]: 'onlineHosts',
-  [ROUTE_PATHS.createHost]: 'createNewHost',
-  [ROUTE_PATHS.liveStreaming]: 'hostLiveStreams'
 }
 
 /* ==========================================================================
