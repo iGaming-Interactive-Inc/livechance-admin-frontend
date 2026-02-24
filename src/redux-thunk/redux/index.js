@@ -20,6 +20,8 @@ import bonusSlice from './bonusSlice'
 import upliftingWordsSlice from './upliftingWords'
 import themeSlice from './themeSlice'
 import adminLoginLogSlice from './systemManagement/loginLog'
+import ibankrollKafkaLogsSlice from './systemManagement/ibankrollKafkaLogs'
+import ibankrollTransactionLogsSlice from './systemManagement/ibankrollTransactionLogs'
 import gameImageSlice from './gameImageSlice'
 import wonderGirlSlice from './wonderGirlSlice'
 import subscribedUserSlice from './subscribedUser'
@@ -36,7 +38,9 @@ export const rootReducer = combineReducers({
   loader: loaderSlice,
   dashboard: dashboardSlice,
   systemMgmt: combineReducers({
-    adminLoginLogs: adminLoginLogSlice
+    adminLoginLogs: adminLoginLogSlice,
+    ibankrollKafkaLogs: ibankrollKafkaLogsSlice,
+    ibankrollTransactionLogs: ibankrollTransactionLogsSlice
   }),
   players: playerSlice,
   transactions: transactionsSlice,

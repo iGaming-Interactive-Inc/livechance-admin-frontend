@@ -84,6 +84,31 @@ const CellType = ({ column, row }) => {
           />
         </StatusContainer>
       )
+    case TABLE_CELL_TYPE.whitelisted:
+      return (
+        <StatusContainer key={column.id}>
+          <CircleIcon
+            sx={{
+              fontSize: 13
+            }}
+            size='small'
+            color={cellData ? 'success' : 'error'}
+          />
+          <CustomTypography
+            align='left'
+            sx={{ fontSize: 16, width: '75px' }}
+            value={
+              cellData
+                ? column.trueLabel
+                  ? column.trueLabel
+                  : 'true'
+                : column.falseLabel
+                  ? column.falseLabel
+                  : 'false'
+            }
+          />
+        </StatusContainer>
+      )
     case TABLE_CELL_TYPE.enableDisable:
       return (
         <StatusContainer key={column.id}>

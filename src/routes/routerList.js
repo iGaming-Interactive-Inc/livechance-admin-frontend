@@ -189,6 +189,16 @@ export const routerList = [
     hasAuth: true
   },
   {
+    path: ROUTE_PATHS.ibankrollKafkaLogs,
+    component: lazy(() => import('pages/IBankrollKafkaLogs')),
+    hasAuth: true
+  },
+  {
+    path: ROUTE_PATHS.ibankrollTransactionLogs,
+    component: lazy(() => import('pages/IBankrollTransactionLogs')),
+    hasAuth: true
+  },
+  {
     path: ROUTE_PATHS.operationLog,
     component: lazy(() => import('pages/AdminManagement/components/OperationLog')),
     hasAuth: true

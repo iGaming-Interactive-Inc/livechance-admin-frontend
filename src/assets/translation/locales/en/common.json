@@ -354,6 +354,8 @@
   "customGamesImage": "Custom Games Hero Image",
   "sportsbookGames": "Sportsbook Games",
   "systemManagement": "System Management",
+  "ibankrollKafkaLogs": "iBankroll Casino Logs",
+  "ibankrollTransactionLogs": "iBankroll Transaction Logs",
   "livestreams": "Live Streams",
   "ipManagement": "IP Management",
   "operationLog": "Operation Log",

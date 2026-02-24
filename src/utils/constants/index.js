@@ -111,6 +111,7 @@ const TABLE_CELL_TYPE = {
   nestedObjectWallet: 'nestedObjectWallet',
   dropdownOptions: 'dropdownOptions',
   breezePayoutAction: 'breezePayoutAction',
+  whitelisted: 'whitelisted'
 }
 
 /* ==========================================================================
@@ -152,6 +153,8 @@ const ROUTE_PATHS = {
   ipManagement: '/system-manage/ip-manage',
   operationLog: '/system-manage/operation-manage',
   systemManagementLoginLogs: '/system-manage/login-logs',
+  ibankrollKafkaLogs: '/system-manage/ibankroll-kafka-logs',
+  ibankrollTransactionLogs: '/system-manage/ibankroll-transaction-logs',
   createRole: '/roles/create',
   editRole: '/roles/:adminId/edit',
   roles: '/system-manage/roles',
@@ -255,6 +258,8 @@ export const ROUTES_NAME = {
   [ROUTE_PATHS.ipManagement]: 'ipManagement',
   [ROUTE_PATHS.operationLog]: 'operationLog',
   [ROUTE_PATHS.systemManagementLoginLogs]: 'loginLogs',
+  [ROUTE_PATHS.ibankrollKafkaLogs]: 'ibankrollKafkaLogs',
+  [ROUTE_PATHS.ibankrollTransactionLogs]: 'ibankrollTransactionLogs',
   [ROUTE_PATHS.games]: 'customGames',
   [ROUTE_PATHS.gamesSportsbook]: 'games',
   [ROUTE_PATHS.gamesProviders]: 'providers',

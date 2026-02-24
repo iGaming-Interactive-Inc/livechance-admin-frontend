@@ -77,6 +77,20 @@ export const sidebarOptions = [
       },
       {
         key: uuidv4(),
+        label: 'ibankrollKafkaLogs',
+        path: ROUTE_PATHS.ibankrollKafkaLogs,
+        icon: CircleOutlinedIcon,
+        subMenus: []
+      },
+      {
+        key: uuidv4(),
+        label: 'ibankrollTransactionLogs',
+        path: ROUTE_PATHS.ibankrollTransactionLogs,
+        icon: CircleOutlinedIcon,
+        subMenus: []
+      },
+      {
+        key: uuidv4(),
         label: 'gameSettings',
         path: ROUTE_PATHS.gameSettings,
         icon: CircleOutlinedIcon
