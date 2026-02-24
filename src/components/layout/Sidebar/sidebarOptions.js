@@ -133,37 +133,6 @@ export const sidebarOptions = [
     icon: StreamIcon,
     subMenus: []
   },
-  // {
-  //   key: uuidv4(),
-  //   label: 'hosts',
-  //   icon: GroupsOutlinedIcon,
-  //   subMenus: [
-  //     {
-  //       key: uuidv4(),
-  //       label: 'hostList',
-  //       path: ROUTE_PATHS.hosts,
-  //       icon: CircleOutlinedIcon
-  //     },
-  //     {
-  //       key: uuidv4(),
-  //       label: 'onlineHosts',
-  //       path: ROUTE_PATHS.onlineHost,
-  //       icon: CircleOutlinedIcon
-  //     }
-  //     // {
-  //     //   key: uuidv4(),
-  //     //   label: 'Host Transaction',
-  //     //   path: ROUTE_PATHS.hostTransactions,
-  //     //   icon: CircleOutlinedIcon
-  //     // },
-  //     // {
-  //     //   key: uuidv4(),
-  //     //   label: 'Host Tip Transaction',
-  //     //   path: ROUTE_PATHS.hostTipTransactions,
-  //     //   icon: CircleOutlinedIcon
-  //     // }
-  //   ]
-  // },
   {
     key: uuidv4(),
     label: 'gameManagement',

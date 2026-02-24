@@ -434,31 +434,6 @@ export const routerList = [
     hasAuth: true
   },
   {
-    path: ROUTE_PATHS.onlineHost,
-    component: lazy(() => import('pages/HostManagement/components/OnlineHost')),
-    hasAuth: true
-  },
-  {
-    path: ROUTE_PATHS.hosts,
-    component: lazy(() => import('pages/HostManagement')),
-    hasAuth: true
-  },
-  {
-    path: ROUTE_PATHS.createHost,
-    component: lazy(() => import('pages/HostManagement/components/CreateHost')),
-    hasAuth: true
-  },
-  {
-    path: ROUTE_PATHS.editHost,
-    component: lazy(() => import('pages/HostManagement/components/EditHost')),
-    hasAuth: true
-  },
-  {
-    path: ROUTE_PATHS.hostDetail,
-    component: lazy(() => import('pages/HostManagement/components/HostDetails')),
-    hasAuth: true
-  },
-  {
     path: ROUTE_PATHS.otherBonus,
     component: lazy(() => import('pages/BonusManagement/components/OtherBonuses')),
     hasAuth: true
@@ -536,11 +511,6 @@ export const routerList = [
   {
     path: ROUTE_PATHS.editAnnouncement,
     component: lazy(() => import('pages/Announcements/components/EditAnnouncement')),
-    hasAuth: true
-  },
-  {
-    path: ROUTE_PATHS.liveStreaming,
-    component: lazy(() => import('pages/HostManagement/components/LiveStreaming')),
     hasAuth: true
   },
   {
